@@ -1,0 +1,92 @@
+// CTA Section - Ven e Inspirate
+
+@use 'sass:color';
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.cta {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  &__content {
+    background-color: v.$color-dark;
+    padding: v.$spacing-xl v.$spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+  }
+
+  &__heading {
+    font-family: v.$font-heading;
+    font-weight: 900;
+    font-size: clamp(3rem, 10vw, 4.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+    color: v.$color-white;
+  }
+
+  &__body {
+    font-family: v.$font-body;
+    font-weight: 300;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: v.$color-white;
+    opacity: 0.75;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$spacing-md;
+    font-family: v.$font-heading;
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: v.$color-white;
+    background-color: v.$color-gold;
+    padding: 1.5rem 2rem;
+    align-self: flex-start;
+    @include m.transition(background-color);
+
+    svg {
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background-color: color.scale(v.$color-gold, $lightness: 15%);
+    }
+  }
+
+  &__image {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+
+    img {
+      @include m.img-fill;
+    }
+  }
+
+  @include m.tablet {
+    grid-template-columns: 1fr 1fr;
+
+    &__content {
+      padding: v.$spacing-2xl v.$spacing-xl;
+      grid-column: 1 / 2;
+    }
+
+    &__image {
+      grid-column: 2 / 3;
+      aspect-ratio: auto;
+    }
+  }
+
+  @include m.desktop {
+    grid-template-columns: 2fr 1fr;
+
+    &__content {
+      padding: v.$spacing-2xl 8rem v.$spacing-2xl v.$spacing-2xl;
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,124 @@
+// Hero - Pagina principal
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  &__image {
+    overflow: hidden;
+
+    img {
+      @include m.img-fill;
+      max-height: 75vw;
+      min-height: 280px;
+    }
+  }
+
+  &__logo-block {
+    background-color: v.$color-white;
+    padding: v.$spacing-xl v.$spacing-md;
+  }
+
+  &__logo {
+    font-family: v.$font-heading;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 14vw, 6.25rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: v.$color-dark;
+    display: flex;
+    flex-direction: column;
+
+    span { display: block; }
+  }
+
+  &__nav {
+    margin-bottom: v.$spacing-xl;
+  }
+
+  &__nav-link {
+    font-family: v.$font-heading;
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: v.$color-dark;
+    @include m.transition(color);
+
+    &:hover { color: v.$color-gold; }
+  }
+
+  &__content {
+    background-color: v.$color-white;
+    padding: v.$spacing-xl v.$spacing-md;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__text p {
+    font-family: v.$font-body;
+    font-weight: 300;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: v.$color-gray;
+  }
+
+  @include m.tablet {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+
+    &__image {
+      grid-area: 1 / 1 / 3 / 2;
+      width: clamp(16rem, 45vw, 30rem);
+
+      img {
+        max-height: none;
+        min-height: 600px;
+        height: 100%;
+      }
+    }
+
+    &__logo-block {
+      grid-area: 1 / 2 / 2 / 3;
+      padding: v.$spacing-2xl v.$spacing-xl v.$spacing-lg;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    &__content {
+      grid-area: 2 / 2 / 3 / 3;
+      padding: v.$spacing-lg v.$spacing-xl v.$spacing-2xl;
+      justify-content: flex-end;
+    }
+  }
+
+  @include m.desktop {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 26rem) minmax(0, 24rem);
+    grid-template-rows: 1fr;
+
+    &__image {
+      grid-area: 1 / 1 / 2 / 2;
+      width: 100%;
+
+      img {
+        min-height: 800px;
+      }
+    }
+
+    &__logo-block {
+      grid-area: 1 / 2 / 2 / 3;
+      padding: 4rem 2rem 4rem 0;
+      align-items: flex-end;
+    }
+
+    &__content {
+      grid-area: 1 / 3 / 2 / 4;
+      padding: 8rem 2.5rem 4rem;
+      justify-content: flex-end;
+    }
+  }
+}

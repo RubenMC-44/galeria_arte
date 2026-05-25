@@ -1,0 +1,103 @@
+// Galeria - cuadricula de imagenes
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  &__image {
+    overflow: hidden;
+
+    img {
+      @include m.img-fill;
+      @include m.transition(transform, 0.4s);
+    }
+
+    &:hover img { transform: scale(1.03); }
+
+    &--small-1 { aspect-ratio: 4 / 3; }
+    &--small-2 { aspect-ratio: 4 / 3; }
+    &--large   { aspect-ratio: 16 / 9; }
+  }
+
+  &__dark-block {
+    background-color: v.$color-dark;
+    padding: v.$spacing-xl v.$spacing-md;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: v.$spacing-md;
+  }
+
+  &__heading {
+    font-family: v.$font-heading;
+    font-weight: 900;
+    font-size: clamp(2.25rem, 8vw, 3.75rem);
+    line-height: 1;
+    text-transform: uppercase;
+    color: v.$color-white;
+  }
+
+  &__body {
+    font-family: v.$font-body;
+    font-weight: 300;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: v.$color-white;
+    opacity: 0.75;
+  }
+
+  @include m.tablet {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+
+    &__image--small-1 {
+      grid-area: 1 / 1 / 2 / 2;
+      aspect-ratio: 1 / 1;
+    }
+
+    &__dark-block {
+      grid-area: 1 / 2 / 2 / 3;
+      padding: v.$spacing-xl;
+    }
+
+    &__image--small-2 {
+      grid-area: 2 / 1 / 3 / 2;
+      aspect-ratio: 1 / 1;
+    }
+
+    &__image--large {
+      grid-area: 2 / 2 / 3 / 3;
+      aspect-ratio: auto;
+    }
+  }
+
+  @include m.desktop {
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto auto;
+
+    &__image--small-1 {
+      grid-area: 1 / 1 / 2 / 2;
+      aspect-ratio: auto;
+      min-height: 360px;
+    }
+
+    &__dark-block {
+      grid-area: 1 / 2 / 2 / 3;
+      padding: v.$spacing-2xl v.$spacing-xl;
+    }
+
+    &__image--small-2 {
+      grid-area: 1 / 3 / 2 / 4;
+      aspect-ratio: auto;
+      min-height: 360px;
+    }
+
+    &__image--large {
+      grid-area: 2 / 1 / 3 / 4;
+      height: 480px;
+    }
+  }
+}

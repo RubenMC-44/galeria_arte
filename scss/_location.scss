@@ -1,0 +1,117 @@
+// Pagina de Ubicacion
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// ── Bloque del mapa (header) ──────────────────────────────────
+.location-map {
+  position: relative;
+  width: 100%;
+  height: 360px;
+
+  &__iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  // Boton "Volver al Inicio" superpuesto
+  &__back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: v.$font-heading;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: v.$color-white;
+    background-color: v.$color-dark;
+    padding: 1.25rem 2rem;
+    @include m.transition(background-color);
+
+    svg { flex-shrink: 0; }
+
+    &:hover { background-color: v.$color-gold; }
+  }
+
+  @include m.tablet {
+    height: 500px;
+  }
+
+  @include m.desktop {
+    height: 600px;
+  }
+}
+
+// ── Seccion de informacion (fondo oscuro) ─────────────────────
+.location-info {
+  background-color: v.$color-dark;
+  padding: v.$spacing-xl v.$spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-xl;
+
+  &__heading-col { /* mobile: solo titulo */ }
+
+  &__title {
+    font-family: v.$font-heading;
+    font-weight: 900;
+    font-size: clamp(3rem, 12vw, 5.5rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: v.$color-white;
+  }
+
+  &__street {
+    font-family: v.$font-heading;
+    font-weight: 900;
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    line-height: 1;
+    text-transform: uppercase;
+    color: v.$color-gold;
+    margin-bottom: v.$spacing-md;
+  }
+
+  &__city {
+    font-family: v.$font-body;
+    font-weight: 300;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: v.$color-white;
+    opacity: 0.75;
+    margin-bottom: v.$spacing-lg;
+  }
+
+  &__description {
+    font-family: v.$font-body;
+    font-weight: 300;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: v.$color-white;
+    opacity: 0.75;
+  }
+
+  @include m.tablet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: v.$spacing-xl;
+    column-gap: v.$spacing-xl;
+    align-items: start;
+
+    &__heading-col { align-self: start; }
+    &__detail-col  { align-self: start; }
+  }
+
+  @include m.desktop {
+    padding: v.$spacing-2xl;
+    column-gap: v.$spacing-2xl;
+  }
+}

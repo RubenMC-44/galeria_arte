@@ -1,0 +1,522 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  font-weight: 300;
+  color: #444444;
+  background-color: #FFFFFF;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+.t-heading-xl {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.75rem, 10vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #151515;
+}
+
+.t-heading-l {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #151515;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.hero__image {
+  overflow: hidden;
+}
+.hero__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-height: 75vw;
+  min-height: 280px;
+}
+.hero__logo-block {
+  background-color: #FFFFFF;
+  padding: 3rem 1.5rem;
+}
+.hero__logo {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 14vw, 6.25rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #151515;
+  display: flex;
+  flex-direction: column;
+}
+.hero__logo span {
+  display: block;
+}
+.hero__nav {
+  margin-bottom: 3rem;
+}
+.hero__nav-link {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #151515;
+  transition: color 0.3s ease;
+}
+.hero__nav-link:hover {
+  color: #D5966C;
+}
+.hero__content {
+  background-color: #FFFFFF;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.hero__text p {
+  font-family: "Outfit", sans-serif;
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #444444;
+}
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .hero__image {
+    grid-area: 1/1/3/2;
+    width: clamp(16rem, 45vw, 30rem);
+  }
+  .hero__image img {
+    max-height: none;
+    min-height: 600px;
+    height: 100%;
+  }
+  .hero__logo-block {
+    grid-area: 1/2/2/3;
+    padding: 5rem 3rem 2rem;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hero__content {
+    grid-area: 2/2/3/3;
+    padding: 2rem 3rem 5rem;
+    justify-content: flex-end;
+  }
+}
+@media (min-width: 1100px) {
+  .hero {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 26rem) minmax(0, 24rem);
+    grid-template-rows: 1fr;
+  }
+  .hero__image {
+    grid-area: 1/1/2/2;
+    width: 100%;
+  }
+  .hero__image img {
+    min-height: 800px;
+  }
+  .hero__logo-block {
+    grid-area: 1/2/2/3;
+    padding: 4rem 2rem 4rem 0;
+    align-items: flex-end;
+  }
+  .hero__content {
+    grid-area: 1/3/2/4;
+    padding: 8rem 2.5rem 4rem;
+    justify-content: flex-end;
+  }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.gallery__image {
+  overflow: hidden;
+}
+.gallery__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.gallery__image:hover img {
+  transform: scale(1.03);
+}
+.gallery__image--small-1 {
+  aspect-ratio: 4/3;
+}
+.gallery__image--small-2 {
+  aspect-ratio: 4/3;
+}
+.gallery__image--large {
+  aspect-ratio: 16/9;
+}
+.gallery__dark-block {
+  background-color: #151515;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+.gallery__heading {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.25rem, 8vw, 3.75rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.gallery__body {
+  font-family: "Outfit", sans-serif;
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #FFFFFF;
+  opacity: 0.75;
+}
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .gallery__image--small-1 {
+    grid-area: 1/1/2/2;
+    aspect-ratio: 1/1;
+  }
+  .gallery__dark-block {
+    grid-area: 1/2/2/3;
+    padding: 3rem;
+  }
+  .gallery__image--small-2 {
+    grid-area: 2/1/3/2;
+    aspect-ratio: 1/1;
+  }
+  .gallery__image--large {
+    grid-area: 2/2/3/3;
+    aspect-ratio: auto;
+  }
+}
+@media (min-width: 1100px) {
+  .gallery {
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .gallery__image--small-1 {
+    grid-area: 1/1/2/2;
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+  .gallery__dark-block {
+    grid-area: 1/2/2/3;
+    padding: 5rem 3rem;
+  }
+  .gallery__image--small-2 {
+    grid-area: 1/3/2/4;
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+  .gallery__image--large {
+    grid-area: 2/1/3/4;
+    height: 480px;
+  }
+}
+
+.cta {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.cta__content {
+  background-color: #151515;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.cta__heading {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.cta__body {
+  font-family: "Outfit", sans-serif;
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #FFFFFF;
+  opacity: 0.75;
+}
+.cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background-color: #D5966C;
+  padding: 1.5rem 2rem;
+  align-self: flex-start;
+  transition: background-color 0.3s ease;
+}
+.cta__link svg {
+  flex-shrink: 0;
+}
+.cta__link:hover {
+  background-color: rgb(219.3, 165.75, 130.05);
+}
+.cta__image {
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+.cta__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .cta {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cta__content {
+    padding: 5rem 3rem;
+    grid-column: 1/2;
+  }
+  .cta__image {
+    grid-column: 2/3;
+    aspect-ratio: auto;
+  }
+}
+@media (min-width: 1100px) {
+  .cta {
+    grid-template-columns: 2fr 1fr;
+  }
+  .cta__content {
+    padding: 5rem 8rem 5rem 5rem;
+    justify-content: center;
+  }
+}
+
+.footer {
+  background-color: #151515;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.footer__logo {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: 2.25rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.footer__copy {
+  font-family: "Outfit", sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #FFFFFF;
+  opacity: 0.6;
+}
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.footer__social-link {
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+.footer__social-link:hover {
+  color: #D5966C;
+}
+@media (min-width: 768px) {
+  .footer {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 3rem;
+    column-gap: 3rem;
+  }
+  .footer__logo {
+    grid-area: 1/1/2/2;
+    align-self: center;
+  }
+  .footer__copy {
+    grid-area: 1/2/2/3;
+    align-self: center;
+    font-size: 0.9375rem;
+  }
+  .footer__social {
+    grid-area: 1/3/2/4;
+    align-self: center;
+  }
+}
+@media (min-width: 1100px) {
+  .footer {
+    padding: 3rem 5rem;
+  }
+}
+
+.location-map {
+  position: relative;
+  width: 100%;
+  height: 360px;
+}
+.location-map__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+.location-map__back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background-color: #151515;
+  padding: 1.25rem 2rem;
+  transition: background-color 0.3s ease;
+}
+.location-map__back svg {
+  flex-shrink: 0;
+}
+.location-map__back:hover {
+  background-color: #D5966C;
+}
+@media (min-width: 768px) {
+  .location-map {
+    height: 500px;
+  }
+}
+@media (min-width: 1100px) {
+  .location-map {
+    height: 600px;
+  }
+}
+
+.location-info {
+  background-color: #151515;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.location-info__heading-col { /* mobile: solo titulo */ }
+.location-info__title {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 12vw, 5.5rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.location-info__street {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #D5966C;
+  margin-bottom: 1.5rem;
+}
+.location-info__city {
+  font-family: "Outfit", sans-serif;
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #FFFFFF;
+  opacity: 0.75;
+  margin-bottom: 2rem;
+}
+.location-info__description {
+  font-family: "Outfit", sans-serif;
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #FFFFFF;
+  opacity: 0.75;
+}
+@media (min-width: 768px) {
+  .location-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3rem;
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .location-info__heading-col {
+    align-self: start;
+  }
+  .location-info__detail-col {
+    align-self: start;
+  }
+}
+@media (min-width: 1100px) {
+  .location-info {
+    padding: 5rem;
+    column-gap: 5rem;
+  }
+}
+
+/*# sourceMappingURL=main.css.map */

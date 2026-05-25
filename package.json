@@ -1,0 +1,13 @@
+{
+  "name": "modern-art-gallery",
+  "version": "1.0.0",
+  "description": "Tarea CSS 3 - Galeria de Arte Moderno",
+  "scripts": {
+    "sass": "sass scss/main.scss css/main.css --style=expanded",
+    "sass:watch": "sass scss/main.scss css/main.css --watch --style=expanded",
+    "sass:build": "sass scss/main.scss css/main.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.99.0"
+  }
+}
